@@ -8,6 +8,27 @@
 
 namespace blitz
 {
+namespace
+{
+  struct ThemePalette
+  {
+    CCColor3B popup;
+    CCColor3B activeTab;
+    CCColor3B inactiveTab;
+  };
+
+  ThemePalette getThemePalette(std::string const &name)
+  {
+    if (name == "Dark")
+      return {{78, 78, 82}, {112, 112, 118}, {55, 55, 60}};
+    if (name == "Midnight")
+      return {{65, 79, 105}, {91, 126, 177}, {43, 55, 77}};
+    if (name == "Crimson")
+      return {{105, 66, 73}, {164, 76, 91}, {68, 39, 45}};
+
+    return {{255, 255, 255}, {255, 255, 255}, {255, 255, 255}};
+  }
+}
 BlitzkriegPopup *BlitzkriegPopup::create(GJGameLevel *level)
 {
   BlitzkriegPopup *ret = new BlitzkriegPopup();
@@ -26,6 +47,11 @@ bool BlitzkriegPopup::init(GJGameLevel *level)
 {
   if (!Popup::init(420, 250, "GJ_square01_custom.png"_spr))
     return false;
+
+  const auto themeName =
+      Mod::get()->getSettingValue<std::string>("theme-preset");
+  const auto theme = getThemePalette(themeName);
+  m_bgSprite->setColor(theme.popup);
 
   // Keep the custom background on the persistent main layer so it remains
   // visible when the user switches between tabs.
@@ -410,6 +436,10 @@ void BlitzkriegPopup::drawTabs()
         tab.icon,
         this,
         menu_selector(BlitzkriegPopup::onTabButton));
+    const auto themeName =
+        Mod::get()->getSettingValue<std::string>("theme-preset");
+    const auto theme = getThemePalette(themeName);
+    btn->setThemeColors(theme.activeTab, theme.inactiveTab);
     btn->setID(tab.id);
     // Tabs animate their width, the row follows every frame
     btn->setOnResize([this]()
