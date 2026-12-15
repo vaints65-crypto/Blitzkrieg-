@@ -9,7 +9,7 @@ namespace blitz
 {
 using namespace geode::prelude;
 
-// Backups tab: every backup of the profiles, newest first,
+// Backup settings manager: every backup of the profiles, newest first,
 // with restore, delete, a manual backup and the folder
 class BackupsLayer : public CCLayer
 {
