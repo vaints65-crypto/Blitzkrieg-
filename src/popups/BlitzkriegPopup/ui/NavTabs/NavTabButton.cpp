@@ -113,7 +113,7 @@ bool NavTabButton::isActive() const
   return m_active;
 }
 
-void NavTabButton::setThemeColors(CCColor3B active, CCColor3B inactive)
+void NavTabButton::setThemeColors(ccColor3B active, ccColor3B inactive)
 {
   m_activeColor = active;
   m_inactiveColor = inactive;
