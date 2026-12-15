@@ -304,6 +304,31 @@
       "buttons": {
         "open-logs-folder": "Open Logs Folder"
       }
+    },
+    "custom-background-image": {
+      "name": "Custom popup background",
+      "type": "file",
+      "description": "Select an image used as the background across all Blitzkrieg tabs. Leave empty to use the default background.",
+      "default": {
+        "android": "",
+        "mac": "",
+        "win": "",
+        "ios": ""
+      },
+      "control": {
+        "dialog": "open",
+        "filters": [
+          {
+            "files": [
+              "*.png",
+              "*.jpg",
+              "*.jpeg",
+              "*.webp"
+            ],
+            "description": "Image Files"
+          }
+        ]
+      }
     }
   }
 }
