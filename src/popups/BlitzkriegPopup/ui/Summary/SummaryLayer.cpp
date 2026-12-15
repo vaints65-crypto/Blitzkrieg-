@@ -132,10 +132,18 @@ bool SummaryLayer::init(const CCSize &size)
     sessionAttempts.push_back(&attempt);
 
   const auto session = summarizeAttempts(sessionAttempts);
+  int sessionStagesClosed = 0;
+
+  for (auto const &attempt : storedAttempts)
+  {
+    if (attempt.outcome == AttemptOutcome::StageClosed)
+      ++sessionStagesClosed;
+  }
+
   Totals sessionTotals{
       .attempts = session.attempts,
       .passed = session.passed,
-      .stages = 0,
+      .stages = sessionStagesClosed,
       .timePlayed = session.timePlayed};
 
   const float padding = 10.f;
