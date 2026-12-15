@@ -146,6 +146,8 @@ void BlitzkriegPopup::drawContent()
       drawSession();
     else if (btnId == "summary-tab"_spr)
       drawSummary();
+    else if (btnId == "memes-tab"_spr)
+      drawMemes();
     else if (btnId == "goals-tab"_spr)
       drawGoals();
     else if (btnId == "backups-tab"_spr)
@@ -315,6 +317,16 @@ void BlitzkriegPopup::drawSummary()
   contentContainers.push_back(node);
 }
 
+void BlitzkriegPopup::drawMemes()
+{
+  auto node = CCNode::create();
+  node->setID("blitzkrieg-popup-memes"_spr);
+  node->setTag(9);
+  node->addChild(MemesLayer::create(m_size));
+  m_mainLayer->addChild(node);
+  contentContainers.push_back(node);
+}
+
 void BlitzkriegPopup::drawSession()
 {
   m_sessionNode = CCNode::create();
@@ -392,6 +404,7 @@ void BlitzkriegPopup::drawTabs()
       {"stage-graph-tab"_spr, "Stage Graph", "tab-icon-graph.png"_spr},
       {"session-tab"_spr, "Session", "tab-icon-session.png"_spr},
       {"summary-tab"_spr, "Summary", "tab-icon-graph.png"_spr},
+      {"memes-tab"_spr, "Memes", "tab-icon-news.png"_spr},
       {"goals-tab"_spr, "Goals", "tab-icon-goals.png"_spr},
       {"backups-tab"_spr, "Backups", "tab-icon-backups.png"_spr},
       {"news-tab"_spr, "News", "tab-icon-news.png"_spr},
