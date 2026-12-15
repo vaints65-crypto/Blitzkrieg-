@@ -38,16 +38,18 @@ bool BackupsPopup::init()
   auto settingsButton = CCMenuItemSpriteExtra::create(
       settingsSprite,
       this,
-      [](CCObject *)
-      {
-        geode::openSettingsPopup(Mod::get(), false);
-      });
+      menu_selector(BackupsPopup::onOpenSettings));
   settingsButton->setPosition({m_size.width - 18.f, m_size.height - 13.f});
   auto menu = CCMenu::createWithItem(settingsButton);
   menu->setPosition({0.f, 0.f});
   m_mainLayer->addChild(menu);
 
   return true;
+}
+
+void BackupsPopup::onOpenSettings(CCObject *)
+{
+  geode::openSettingsPopup(Mod::get(), false);
 }
 
 } // namespace blitz
