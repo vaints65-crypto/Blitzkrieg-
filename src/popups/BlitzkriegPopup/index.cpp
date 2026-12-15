@@ -148,6 +148,8 @@ void BlitzkriegPopup::drawContent()
       drawSummary();
     else if (btnId == "memes-tab"_spr)
       drawMemes();
+    else if (btnId == "demon-progression-tab"_spr)
+      drawDemonProgression();
     else if (btnId == "goals-tab"_spr)
       drawGoals();
     else if (btnId == "backups-tab"_spr)
@@ -327,6 +329,30 @@ void BlitzkriegPopup::drawMemes()
   contentContainers.push_back(node);
 }
 
+void BlitzkriegPopup::drawDemonProgression()
+{
+  auto node = CCNode::create();
+  node->setID("blitzkrieg-popup-demon-progression"_spr);
+  node->setTag(10);
+
+  auto title = CCLabelBMFont::create("DEMON PROGRESSION", "bigFont.fnt");
+  title->setScale(0.75f);
+  title->setPosition({m_size.width / 2.f, m_size.height / 2.f + 28.f});
+  node->addChild(title);
+
+  auto message = CCLabelBMFont::create(
+      "A separate Demon Progression mod will be required.\\n\\n"
+      "Integration is planned; no progress data is connected yet.",
+      "bigFont.fnt");
+  message->setAlignment(kCCTextAlignmentCenter);
+  message->setScale(0.45f);
+  message->setPosition({m_size.width / 2.f, m_size.height / 2.f - 12.f});
+  node->addChild(message);
+
+  m_mainLayer->addChild(node);
+  contentContainers.push_back(node);
+}
+
 void BlitzkriegPopup::drawSession()
 {
   m_sessionNode = CCNode::create();
@@ -405,6 +431,7 @@ void BlitzkriegPopup::drawTabs()
       {"session-tab"_spr, "Session", "tab-icon-session.png"_spr},
       {"summary-tab"_spr, "Summary", "tab-icon-graph.png"_spr},
       {"memes-tab"_spr, "Memes", "tab-icon-news.png"_spr},
+      {"demon-progression-tab"_spr, "Demon Progression", "tab-icon-graph.png"_spr},
       {"goals-tab"_spr, "Goals", "tab-icon-goals.png"_spr},
       {"backups-tab"_spr, "Backups", "tab-icon-backups.png"_spr},
       {"news-tab"_spr, "News", "tab-icon-news.png"_spr},
