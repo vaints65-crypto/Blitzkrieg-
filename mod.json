@@ -8,7 +8,7 @@
   },
   "id": "zhulis.blitzkrieg",
   "name": "Blitzkrieg",
-  "version": "v2.4.3",
+  "version": "v2.4.4",
   "developer": "Vaintsss",
   "description": "Community fork of the Blitzkrieg practice progression tracker for Geometry Dash",
   "tags": [
@@ -314,7 +314,12 @@
       "description": "Changes the popup panel and navigation tab colors. The new theme is applied the next time the popup is opened.",
       "type": "string",
       "default": "Default",
-      "one-of": ["Default", "Dark", "Midnight", "Crimson"]
+      "one-of": [
+        "Default",
+        "Dark",
+        "Midnight",
+        "Crimson"
+      ]
     },
     "custom-background-enabled": {
       "name": "Enable custom background",

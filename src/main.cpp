@@ -220,7 +220,7 @@ public:
         {
             int res = GlobalStore::get()->checkRun(currentProfile->id, timePlayedForAttempt, &report);
 
-            // ! Goals are silent: achievements are only recorded, the Goals tab shows them
+            // ! Goals are silent: achievements are recorded and displayed in Summary
             const auto unlocked = updateAchievements(*currentProfile);
 
             if (!unlocked.empty())

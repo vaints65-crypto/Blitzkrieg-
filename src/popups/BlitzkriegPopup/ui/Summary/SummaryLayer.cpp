@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "../../../../store/GlobalStore.hpp"
+#include "../Goals/GoalsView.hpp"
 #include "../../../../store/SessionStore/SessionStore.hpp"
 #include "../../../../store/SessionStore/SessionSummary.hpp"
 #include "../../../../ui/RectNode.hpp"
@@ -50,40 +51,41 @@ namespace
 
     auto heading = CCLabelBMFont::create(title, "bigFont.fnt");
     heading->setAnchorPoint({0.f, .5f});
-    heading->setPosition({10.f, size.height - 17.f});
-    heading->setScale(.36f);
+    heading->setPosition({7.f, size.height - 10.f});
+    heading->setScale(.25f);
     heading->setColor(ACCENT_COLOR);
     card->addChild(heading);
 
     const std::string first = fmt::format(
-        "{} attempts     {}",
+        "{} att.  {} passed",
         stats.attempts,
-        formatTimePlayed(stats.timePlayed));
+        stats.passed);
     const std::string second = fmt::format(
-        "{} runs passed     {} stages closed",
-        stats.passed,
-        stats.stages);
+        "{} stages  {}",
+        stats.stages,
+        formatTimePlayed(stats.timePlayed));
 
     auto line1 = CCLabelBMFont::create(first.c_str(), "bigFont.fnt");
     line1->setAnchorPoint({0.f, .5f});
-    line1->setPosition({10.f, size.height * .52f});
-    line1->setScale(.29f);
+    line1->setPosition({7.f, 27.f});
+    line1->limitLabelWidth(size.width - 14.f, .18f, .12f);
     line1->setColor(MUTED_COLOR);
     card->addChild(line1);
 
     auto line2 = CCLabelBMFont::create(second.c_str(), "bigFont.fnt");
     line2->setAnchorPoint({0.f, .5f});
-    line2->setPosition({10.f, 22.f});
-    line2->setScale(.27f);
+    line2->setPosition({7.f, 11.f});
+    line2->limitLabelWidth(size.width - 14.f, .18f, .12f);
     line2->setColor(MUTED_COLOR);
     card->addChild(line2);
+
   }
 }
 
-SummaryLayer *SummaryLayer::create(const CCSize &size)
+SummaryLayer *SummaryLayer::create(const CCSize &size, GJGameLevel *level)
 {
   auto ret = new SummaryLayer();
-  if (ret && ret->init(size))
+  if (ret && ret->init(size, level))
   {
     ret->autorelease();
     return ret;
@@ -93,7 +95,7 @@ SummaryLayer *SummaryLayer::create(const CCSize &size)
   return nullptr;
 }
 
-bool SummaryLayer::init(const CCSize &size)
+bool SummaryLayer::init(const CCSize &size, GJGameLevel *level)
 {
   if (!CCLayer::init())
     return false;
@@ -147,18 +149,35 @@ bool SummaryLayer::init(const CCSize &size)
       .timePlayed = session.timePlayed};
 
   const float padding = 10.f;
-  const float gap = 8.f;
-  const float cardWidth = (size.width - padding * 2.f - gap) / 2.f;
-  const float cardHeight = (size.height - padding * 2.f - gap) / 2.f;
+  const float gap = 6.f;
+  const float cardHeight = 54.f;
+  const float cardWidth = (size.width - padding * 2.f - gap * 3.f) / 4.f;
+  const float cardY = size.height - padding - cardHeight;
+  const float goalsHeight = size.height - padding * 2.f - cardHeight - gap;
 
-  addCard(this, {padding, padding + cardHeight + gap},
+  addCard(this, {padding, cardY},
           {cardWidth, cardHeight}, "DAILY", daily);
-  addCard(this, {padding + cardWidth + gap, padding + cardHeight + gap},
+  addCard(this, {padding + cardWidth + gap, cardY},
           {cardWidth, cardHeight}, "WEEKLY", weekly);
-  addCard(this, {padding, padding},
+  addCard(this, {padding + (cardWidth + gap) * 2.f, cardY},
           {cardWidth, cardHeight}, "TOTAL", total);
-  addCard(this, {padding + cardWidth + gap, padding},
+  addCard(this, {padding + (cardWidth + gap) * 3.f, cardY},
           {cardWidth, cardHeight}, "SESSION", sessionTotals);
+
+  const auto *profile = level ? GlobalStore::get()->getProfileByLevel(level) : nullptr;
+  const auto seenAt = static_cast<std::time_t>(
+      Mod::get()->getSavedValue<int64_t>("achievements-seen-at", 0));
+  auto goals = GoalsView::create(
+      {size.width - padding * 2.f, goalsHeight},
+      profile,
+      seenAt);
+  goals->setPosition({padding, padding});
+  this->addChild(goals);
+
+  // GoalsView has already captured the previous timestamp for its New labels.
+  Mod::get()->setSavedValue<int64_t>(
+      "achievements-seen-at",
+      static_cast<int64_t>(std::time(nullptr)));
 
   return true;
 }
