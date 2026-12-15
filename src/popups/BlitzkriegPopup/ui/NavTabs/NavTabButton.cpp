@@ -113,6 +113,17 @@ bool NavTabButton::isActive() const
   return m_active;
 }
 
+void NavTabButton::setThemeColors(CCColor3B active, CCColor3B inactive)
+{
+  m_activeColor = active;
+  m_inactiveColor = inactive;
+
+  if (m_bgActive)
+    m_bgActive->setColor(m_activeColor);
+  if (m_bgInactive)
+    m_bgInactive->setColor(m_inactiveColor);
+}
+
 void NavTabButton::setOnResize(std::function<void()> callback)
 {
   m_onResize = std::move(callback);
