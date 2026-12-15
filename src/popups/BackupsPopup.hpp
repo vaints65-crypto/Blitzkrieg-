@@ -10,6 +10,7 @@ class BackupsPopup : public geode::Popup
 {
 protected:
   bool init();
+  void onOpenSettings(CCObject *);
 
 public:
   static BackupsPopup *create();
