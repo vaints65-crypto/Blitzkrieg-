@@ -91,6 +91,8 @@ void BlitzkriegPopup::drawContent()
       drawStagesGraph();
     else if (btnId == "session-tab"_spr)
       drawSession();
+    else if (btnId == "summary-tab"_spr)
+      drawSummary();
     else if (btnId == "goals-tab"_spr)
       drawGoals();
     else if (btnId == "backups-tab"_spr)
@@ -250,6 +252,16 @@ void BlitzkriegPopup::drawStagesGraph()
   contentContainers.push_back(m_currentStageGraphNode);
 }
 
+void BlitzkriegPopup::drawSummary()
+{
+  auto node = CCNode::create();
+  node->setID("blitzkrieg-popup-summary"_spr);
+  node->setTag(8);
+  node->addChild(SummaryLayer::create(m_size));
+  m_mainLayer->addChild(node);
+  contentContainers.push_back(node);
+}
+
 void BlitzkriegPopup::drawSession()
 {
   m_sessionNode = CCNode::create();
@@ -326,6 +338,7 @@ void BlitzkriegPopup::drawTabs()
       {"stage-browser-tab"_spr, "Stage Browser", "tab-icon-stages.png"_spr},
       {"stage-graph-tab"_spr, "Stage Graph", "tab-icon-graph.png"_spr},
       {"session-tab"_spr, "Session", "tab-icon-session.png"_spr},
+      {"summary-tab"_spr, "Summary", "tab-icon-graph.png"_spr},
       {"goals-tab"_spr, "Goals", "tab-icon-goals.png"_spr},
       {"backups-tab"_spr, "Backups", "tab-icon-backups.png"_spr},
       {"news-tab"_spr, "News", "tab-icon-news.png"_spr},
