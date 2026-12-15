@@ -17,6 +17,7 @@
 #include "./ui/StageList/StageListLayer.hpp"
 #include "./ui/StageList/StageHeader.hpp"
 #include "./ui/Session/SessionLayer.hpp"
+#include "./ui/Summary/SummaryLayer.hpp"
 #include "./ui/Backups/BackupsLayer.hpp"
 #include "./ui/Goals/GoalsLayer.hpp"
 #include "./ui/ProfilesList/ProfilesListLayer.hpp"
@@ -76,6 +77,7 @@ private:
   void drawCurrentStage();
   void drawStagesGraph();
   void drawSession();
+  void drawSummary();
   void drawGoals();
   void drawBackups();
   void drawNewsSection();
