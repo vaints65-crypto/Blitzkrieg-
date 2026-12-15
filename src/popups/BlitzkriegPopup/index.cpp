@@ -12,9 +12,9 @@ namespace
 {
   struct ThemePalette
   {
-    CCColor3B popup;
-    CCColor3B activeTab;
-    CCColor3B inactiveTab;
+    ccColor3B popup;
+    ccColor3B activeTab;
+    ccColor3B inactiveTab;
   };
 
   ThemePalette getThemePalette(std::string const &name)
