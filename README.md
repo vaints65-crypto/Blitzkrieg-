@@ -2,6 +2,8 @@
 
 **Blitzkrieg** turns the Blitzkrieg training method into an automatic practice tracker for Geometry Dash.
 
+> This repository is a community fork maintained separately from the original project. The original Blitzkrieg was created by Zhulis; its MIT license and copyright notice are preserved. Original source: https://github.com/ZhulinskiiDanil/blitzkrieg.
+
 No spreadsheets. No manual run tracking.
 
 Create a profile, play the level, and let the mod track your **runs, stages, attempts, playtime, and progress** automatically.
@@ -23,6 +25,10 @@ Create a profile, play the level, and let the mod track your **runs, stages, att
 - **Custom notifications and SFX**
 - **Streamer Mode**
 - **Curated startpos copies**
+- **Summary** with daily, weekly, total, and session statistics
+- **Appearance presets** and a custom popup background
+- **Developer-curated Memes** tab with a random meme picker
+- **Demon Progression** tab reserved for integration with the companion mod
 
 ## Versions
 
@@ -125,6 +131,7 @@ Found a bug or need help?
 
 - **Discord:** https://discord.gg/duuG4RqJKh
 - **Homepage:** https://www.blitzkrieg-mod.com
-- **Source:** https://github.com/ZhulinskiiDanil/blitzkrieg
+- **Fork source:** https://github.com/vaints65-crypto/Blitzkrieg-
+- **Original source:** https://github.com/ZhulinskiiDanil/blitzkrieg
 
 Bug reports and feature requests can also be submitted through GitHub Issues.
