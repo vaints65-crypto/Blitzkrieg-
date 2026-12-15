@@ -51,24 +51,33 @@ namespace
 
     auto heading = CCLabelBMFont::create(title, "bigFont.fnt");
     heading->setAnchorPoint({0.f, .5f});
-    heading->setPosition({10.f, size.height - 17.f});
-    heading->setScale(.36f);
+    heading->setPosition({7.f, size.height - 10.f});
+    heading->setScale(.25f);
     heading->setColor(ACCENT_COLOR);
     card->addChild(heading);
 
     const std::string first = fmt::format(
-        "{} att.  {} passed  {} stages  {}",
+        "{} att.  {} passed",
         stats.attempts,
-        stats.passed,
+        stats.passed);
+    const std::string second = fmt::format(
+        "{} stages  {}",
         stats.stages,
         formatTimePlayed(stats.timePlayed));
 
     auto line1 = CCLabelBMFont::create(first.c_str(), "bigFont.fnt");
     line1->setAnchorPoint({0.f, .5f});
-    line1->setPosition({10.f, 9.f});
-    line1->setScale(.205f);
+    line1->setPosition({7.f, 27.f});
+    line1->limitLabelWidth(size.width - 14.f, .18f, .12f);
     line1->setColor(MUTED_COLOR);
     card->addChild(line1);
+
+    auto line2 = CCLabelBMFont::create(second.c_str(), "bigFont.fnt");
+    line2->setAnchorPoint({0.f, .5f});
+    line2->setPosition({7.f, 11.f});
+    line2->limitLabelWidth(size.width - 14.f, .18f, .12f);
+    line2->setColor(MUTED_COLOR);
+    card->addChild(line2);
 
   }
 }
@@ -141,17 +150,18 @@ bool SummaryLayer::init(const CCSize &size, GJGameLevel *level)
 
   const float padding = 10.f;
   const float gap = 6.f;
-  const float cardWidth = (size.width - padding * 2.f - gap) / 2.f;
-  const float cardHeight = 36.f;
-  const float goalsHeight = size.height - 112.f;
+  const float cardHeight = 54.f;
+  const float cardWidth = (size.width - padding * 2.f - gap * 3.f) / 4.f;
+  const float cardY = size.height - padding - cardHeight;
+  const float goalsHeight = size.height - padding * 2.f - cardHeight - gap;
 
-  addCard(this, {padding, size.height - padding - cardHeight},
+  addCard(this, {padding, cardY},
           {cardWidth, cardHeight}, "DAILY", daily);
-  addCard(this, {padding + cardWidth + gap, size.height - padding - cardHeight},
+  addCard(this, {padding + cardWidth + gap, cardY},
           {cardWidth, cardHeight}, "WEEKLY", weekly);
-  addCard(this, {padding, size.height - padding - cardHeight * 2.f - gap},
+  addCard(this, {padding + (cardWidth + gap) * 2.f, cardY},
           {cardWidth, cardHeight}, "TOTAL", total);
-  addCard(this, {padding + cardWidth + gap, size.height - padding - cardHeight * 2.f - gap},
+  addCard(this, {padding + (cardWidth + gap) * 3.f, cardY},
           {cardWidth, cardHeight}, "SESSION", sessionTotals);
 
   const auto *profile = level ? GlobalStore::get()->getProfileByLevel(level) : nullptr;
