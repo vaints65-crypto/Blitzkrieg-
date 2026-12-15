@@ -80,6 +80,7 @@ private:
   void drawSession();
   void drawSummary();
   void drawMemes();
+  void drawDemonProgression();
   void drawGoals();
   void drawBackups();
   void drawNewsSection();
