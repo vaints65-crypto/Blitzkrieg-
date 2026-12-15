@@ -54,11 +54,14 @@ bool BlitzkriegPopup::init(GJGameLevel *level)
   m_bgSprite->setColor(theme.popup);
 
   // Keep the custom background on the persistent main layer so it remains
-  // visible when the user switches between tabs.
+  // visible when the user switches between tabs. The toggle allows resetting
+  // to the default background without clearing the selected file.
+  const auto useCustomBackground =
+      Mod::get()->getSettingValue<bool>("custom-background-enabled");
   const auto backgroundPath =
       Mod::get()->getSettingValue<asp::fs::Path>("custom-background-image");
 
-  if (!backgroundPath.empty())
+  if (useCustomBackground && !backgroundPath.empty())
   {
     auto *customBackground = CCSprite::create(backgroundPath.c_str());
 
