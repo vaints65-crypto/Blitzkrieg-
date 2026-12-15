@@ -157,12 +157,6 @@ void BlitzkriegPopup::drawContent()
       drawMemes();
     else if (btnId == "demon-progression-tab"_spr)
       drawDemonProgression();
-    else if (btnId == "goals-tab"_spr)
-      drawGoals();
-    else if (btnId == "backups-tab"_spr)
-      drawBackups();
-    else if (btnId == "news-tab"_spr)
-      drawNewsSection();
   }
 }
 
@@ -321,7 +315,7 @@ void BlitzkriegPopup::drawSummary()
   auto node = CCNode::create();
   node->setID("blitzkrieg-popup-summary"_spr);
   node->setTag(8);
-  node->addChild(SummaryLayer::create(m_size));
+  node->addChild(SummaryLayer::create(m_size, m_level));
   m_mainLayer->addChild(node);
   contentContainers.push_back(node);
 }
@@ -373,46 +367,6 @@ void BlitzkriegPopup::drawSession()
   contentContainers.push_back(m_sessionNode);
 }
 
-void BlitzkriegPopup::drawGoals()
-{
-  m_goalsNode = CCNode::create();
-  m_goalsNode->setID("blitzkrieg-popup-goals"_spr);
-  m_goalsNode->setTag(7);
-
-  // ! --- GoalsLayer --- !
-  m_goalsNode->addChild(GoalsLayer::create(m_level, m_size));
-
-  m_mainLayer->addChild(m_goalsNode);
-  contentContainers.push_back(m_goalsNode);
-}
-
-void BlitzkriegPopup::drawBackups()
-{
-  m_backupsNode = CCNode::create();
-  m_backupsNode->setID("blitzkrieg-popup-backups"_spr);
-  m_backupsNode->setTag(6);
-
-  // ! --- BackupsLayer --- !
-  m_backupsNode->addChild(BackupsLayer::create(m_size));
-
-  m_mainLayer->addChild(m_backupsNode);
-  contentContainers.push_back(m_backupsNode);
-}
-
-void BlitzkriegPopup::drawNewsSection()
-{
-  m_helpNode = CCNode::create();
-  m_helpNode->setID("blitzkrieg-popup-help"_spr);
-  m_helpNode->setTag(4);
-
-  // ! --- NewsLayer --- !
-  auto helpLayer = NewsLayer::create(m_size);
-  m_helpNode->addChild(helpLayer);
-
-  m_mainLayer->addChild(m_helpNode);
-  contentContainers.push_back(m_helpNode);
-}
-
 void BlitzkriegPopup::drawTabs()
 {
   // Settings
@@ -439,9 +393,6 @@ void BlitzkriegPopup::drawTabs()
       {"summary-tab"_spr, "Summary", "tab-icon-graph.png"_spr},
       {"memes-tab"_spr, "Memes", "tab-icon-news.png"_spr},
       {"demon-progression-tab"_spr, "Demon Prog.", "tab-icon-graph.png"_spr},
-      {"goals-tab"_spr, "Goals", "tab-icon-goals.png"_spr},
-      {"backups-tab"_spr, "Backups", "tab-icon-backups.png"_spr},
-      {"news-tab"_spr, "News", "tab-icon-news.png"_spr},
   };
 
   auto oldTabsNode = m_mainLayer->getChildByID("blitzkrieg-popup-tabs-node"_spr);
