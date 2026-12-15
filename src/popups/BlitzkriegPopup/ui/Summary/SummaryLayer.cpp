@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <ctime>
+#include <fmt/format.h>
 #include <map>
 #include <vector>
 
@@ -101,7 +102,7 @@ bool SummaryLayer::init(const CCSize &size)
 
   const auto now = getLocalNoon(std::time(nullptr));
   const auto todayKey = getDateKey(now);
-  const auto monday = now - getWeekdayFromMonday(now) * 24 * 60 * 60;
+  const auto monday = getLocalNoon(now - getWeekdayFromMonday(now) * 24 * 60 * 60);
 
   Totals daily;
   Totals weekly;
