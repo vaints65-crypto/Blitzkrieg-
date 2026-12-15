@@ -17,6 +17,7 @@
 #include "./ui/StageList/StageListLayer.hpp"
 #include "./ui/StageList/StageHeader.hpp"
 #include "./ui/Session/SessionLayer.hpp"
+#include "../BackupsPopup.hpp"
 #include "./ui/Summary/SummaryLayer.hpp"
 #include "./ui/Memes/MemesLayer.hpp"
 #include "./ui/ProfilesList/ProfilesListLayer.hpp"
