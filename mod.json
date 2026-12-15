@@ -10,7 +10,7 @@
   "name": "Blitzkrieg",
   "version": "v2.4.3",
   "developer": "Zhulis",
-  "description": "Automatic practice progression tracker for GD",
+  "description": "Community fork of the Blitzkrieg practice progression tracker for Geometry Dash",
   "tags": [
     "gameplay",
     "interface",
@@ -27,7 +27,7 @@
   "links": {
     "homepage": "https://www.blitzkrieg-mod.com",
     "community": "https://discord.gg/duuG4RqJKh",
-    "source": "https://github.com/ZhulinskiiDanil/blitzkrieg"
+    "source": "https://github.com/vaints65-crypto/Blitzkrieg-"
   },
   "resources": {
     "sprites": [
