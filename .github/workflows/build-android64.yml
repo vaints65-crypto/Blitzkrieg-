@@ -1,0 +1,42 @@
+name: Build Blitzkrieg Android64
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "*.md"
+      - "LICENSE.txt"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure tests
+        run: cmake -S tests -B tests/build
+      - name: Build tests
+        run: cmake --build tests/build --parallel 2
+      - name: Run tests
+        run: ctest --test-dir tests/build --output-on-failure
+
+  build:
+    name: Android64
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Geode mod
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          target: Android64
+          combine: true
+      - name: Upload Android64 build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Blitzkrieg-Android64
+          path: build
+          if-no-files-found: error
