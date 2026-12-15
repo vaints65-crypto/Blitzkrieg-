@@ -1,6 +1,6 @@
 #include "BackupsPopup.hpp"
 
-#include "../BlitzkriegPopup/ui/Backups/BackupsLayer.hpp"
+#include "BlitzkriegPopup/ui/Backups/BackupsLayer.hpp"
 
 #include <Geode/binding/CCMenuItemSpriteExtra.hpp>
 
