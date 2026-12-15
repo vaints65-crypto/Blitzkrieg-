@@ -438,7 +438,7 @@ void BlitzkriegPopup::drawTabs()
       {"session-tab"_spr, "Session", "tab-icon-session.png"_spr},
       {"summary-tab"_spr, "Summary", "tab-icon-graph.png"_spr},
       {"memes-tab"_spr, "Memes", "tab-icon-news.png"_spr},
-      {"demon-progression-tab"_spr, "Demon Progression", "tab-icon-graph.png"_spr},
+      {"demon-progression-tab"_spr, "Demon Prog.", "tab-icon-graph.png"_spr},
       {"goals-tab"_spr, "Goals", "tab-icon-goals.png"_spr},
       {"backups-tab"_spr, "Backups", "tab-icon-backups.png"_spr},
       {"news-tab"_spr, "News", "tab-icon-news.png"_spr},
