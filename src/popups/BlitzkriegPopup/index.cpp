@@ -27,6 +27,33 @@ bool BlitzkriegPopup::init(GJGameLevel *level)
   if (!Popup::init(420, 250, "GJ_square01_custom.png"_spr))
     return false;
 
+  // Keep the custom background on the persistent main layer so it remains
+  // visible when the user switches between tabs.
+  const auto backgroundPath =
+      Mod::get()->getSettingValue<std::string>("custom-background-image");
+
+  if (!backgroundPath.empty())
+  {
+    auto *customBackground = CCSprite::create(backgroundPath.c_str());
+
+    if (customBackground)
+    {
+      customBackground->setAnchorPoint({0.f, 0.f});
+      customBackground->setPosition({0.f, 0.f});
+      customBackground->setScaleX(
+          m_size.width / customBackground->getContentWidth());
+      customBackground->setScaleY(
+          m_size.height / customBackground->getContentHeight());
+      customBackground->setOpacity(105);
+      customBackground->setZOrder(-100);
+      m_mainLayer->addChild(customBackground);
+    }
+    else
+    {
+      log::warn("Could not load custom Blitzkrieg background: {}", backgroundPath);
+    }
+  }
+
   if (!Mod::get()->hasSavedValue("sort-stage-runs-asc-enabled"))
     Mod::get()->setSavedValue("sort-stage-runs-asc-enabled", true);
   if (!Mod::get()->hasSavedValue("hide-stage-completed-runs-enabled"))
