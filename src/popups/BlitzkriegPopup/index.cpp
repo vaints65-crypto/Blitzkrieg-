@@ -348,7 +348,7 @@ void BlitzkriegPopup::drawDemonProgression()
   node->addChild(title);
 
   auto message = CCLabelBMFont::create(
-      "A separate Demon Progression mod will be required.\\n\\n"
+      "A separate Demon Progression mod will be required.\n\n"
       "Integration is planned; no progress data is connected yet.",
       "bigFont.fnt");
   message->setAlignment(kCCTextAlignmentCenter);
