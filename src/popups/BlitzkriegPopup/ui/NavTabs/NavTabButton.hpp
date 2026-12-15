@@ -58,7 +58,7 @@ public:
   // The owner uses it to re-layout the row of tabs.
   void setOnResize(std::function<void()> callback);
   // Apply the selected popup theme to both tab background states.
-  void setThemeColors(CCColor3B active, CCColor3B inactive);
+  void setThemeColors(ccColor3B active, ccColor3B inactive);
 
   void update(float dt) override;
 
@@ -78,8 +78,8 @@ private:
   CCScale9Sprite *m_bgInactive = nullptr;
   CCSprite *m_icon = nullptr;
   CCLabelBMFont *m_label = nullptr;
-  CCColor3B m_activeColor{255, 255, 255};
-  CCColor3B m_inactiveColor{255, 255, 255};
+  ccColor3B m_activeColor{255, 255, 255};
+  ccColor3B m_inactiveColor{255, 255, 255};
 
   std::function<void()> m_onResize;
 
