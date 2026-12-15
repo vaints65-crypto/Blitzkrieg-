@@ -621,7 +621,8 @@ void BlitzkriegPopup::onOpenProfiles(CCObject *)
 
 void BlitzkriegPopup::onSettingsButton(CCObject *)
 {
-  geode::openSettingsPopup(Mod::get(), false);
+  if (auto popup = BackupsPopup::create())
+    popup->show();
 }
 
 } // namespace blitz
