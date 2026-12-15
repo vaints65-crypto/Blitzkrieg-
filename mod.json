@@ -316,6 +316,12 @@
       "default": "Default",
       "one-of": ["Default", "Dark", "Midnight", "Crimson"]
     },
+    "custom-background-enabled": {
+      "name": "Enable custom background",
+      "description": "Use the selected image across all Blitzkrieg tabs.",
+      "type": "bool",
+      "default": true
+    },
     "custom-background-image": {
       "name": "Custom popup background",
       "type": "file",
