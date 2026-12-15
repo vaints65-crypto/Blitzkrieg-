@@ -56,7 +56,7 @@ bool BlitzkriegPopup::init(GJGameLevel *level)
   // Keep the custom background on the persistent main layer so it remains
   // visible when the user switches between tabs.
   const auto backgroundPath =
-      Mod::get()->getSettingValue<std::string>("custom-background-image");
+      Mod::get()->getSettingValue<asp::fs::Path>("custom-background-image");
 
   if (!backgroundPath.empty())
   {
@@ -64,19 +64,23 @@ bool BlitzkriegPopup::init(GJGameLevel *level)
 
     if (customBackground)
     {
-      customBackground->setAnchorPoint({0.f, 0.f});
-      customBackground->setPosition({0.f, 0.f});
-      customBackground->setScaleX(
-          m_size.width / customBackground->getContentWidth());
-      customBackground->setScaleY(
-          m_size.height / customBackground->getContentHeight());
+      const auto imageSize = customBackground->getContentSize();
+      const float scale = std::max(
+          m_size.width / imageSize.width,
+          m_size.height / imageSize.height);
+
+      customBackground->setAnchorPoint({0.5f, 0.5f});
+      customBackground->setPosition(m_size / 2.f);
+      customBackground->setScale(scale);
       customBackground->setOpacity(105);
       customBackground->setZOrder(-100);
       m_mainLayer->addChild(customBackground);
     }
     else
     {
-      log::warn("Could not load custom Blitzkrieg background: {}", backgroundPath);
+      log::warn(
+          "Could not load custom Blitzkrieg background: {}",
+          backgroundPath.string());
     }
   }
 
