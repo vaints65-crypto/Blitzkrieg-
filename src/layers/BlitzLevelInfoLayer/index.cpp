@@ -42,6 +42,9 @@ bool BlitzLevelInfoLayer::init(GJGameLevel *level, bool challenge)
 
 void BlitzLevelInfoLayer::loadStartPosLevel()
 {
+    if (!m_level || !m_level->m_levelID)
+        return;
+
     auto levelId = m_level->m_levelID;
     std::string reqUrl = fmt::format("{}/levels/originalId:{}", API_URL, levelId);
 
@@ -50,9 +53,14 @@ void BlitzLevelInfoLayer::loadStartPosLevel()
                                {
                                    if (value.ok())
                                    {
-                                       auto data = value.json();
-                                       auto json = data.ok().value();
-                                       auto res = json.as<StartPosLevel>();
+                                       auto jsonResult = value.json();
+                                       if (jsonResult.isErr())
+                                       {
+                                           log::warn("Failed to parse StartPos lookup JSON: {}", jsonResult.unwrapErr());
+                                           return;
+                                       }
+
+                                       auto res = jsonResult.unwrap().as<StartPosLevel>();
 
                                        if (!res.isErr())
                                        {
