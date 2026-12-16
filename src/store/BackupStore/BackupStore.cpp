@@ -42,14 +42,20 @@ namespace
 
     for (auto const &entry : entries.unwrap())
     {
-      if (entry.isErr() || !entry.unwrap().isFile())
+      if (entry.isErr())
+        return geode::Err(fmt::format(
+            "Failed to inspect an entry in {}: {}",
+            toString(from), entry.unwrapErr().message()));
+
+      if (!entry.unwrap().isFile())
         continue;
 
       auto const &path = entry.unwrap().path;
       const auto name = path.filename();
 
       if (!name)
-        continue;
+        return geode::Err(fmt::format(
+            "Failed to read a file name in {}", toString(from)));
 
       // asp::fs::copy replaces an existing file
       if (auto result = asp::fs::copy(path, to / *name); result.isErr())
@@ -307,11 +313,42 @@ geode::Result<> BackupStore::restore(std::string const &id)
     return result;
   }
 
-  // A usable profile backup must contain its index.
-  if (file::readJson(stagingDir / "index.json").isErr())
+  // Validate the index's type and every referenced profile before replacing anything.
+  auto indexJson = file::readJson(stagingDir / "index.json");
+  if (indexJson.isErr())
   {
     (void)asp::fs::removeDirAll(stagingDir, false);
     return geode::Err("The backup is incomplete: profile index is missing or invalid");
+  }
+
+  auto profileIds = indexJson.unwrap().as<std::vector<std::string>>();
+  if (profileIds.isErr())
+  {
+    (void)asp::fs::removeDirAll(stagingDir, false);
+    return geode::Err("The backup is incomplete: profile index has an invalid format");
+  }
+
+  for (auto const &profileId : profileIds.unwrap())
+  {
+    if (!isValidId(profileId))
+    {
+      (void)asp::fs::removeDirAll(stagingDir, false);
+      return geode::Err("The backup contains an invalid profile ID");
+    }
+
+    auto profileJson = file::readJson(stagingDir / fmt::format("{}.json", profileId));
+    if (profileJson.isErr())
+    {
+      (void)asp::fs::removeDirAll(stagingDir, false);
+      return geode::Err(fmt::format("The backup is missing profile {}", profileId));
+    }
+
+    auto profile = profileJson.unwrap().as<Profile>();
+    if (profile.isErr() || profile.unwrap().id != profileId)
+    {
+      (void)asp::fs::removeDirAll(stagingDir, false);
+      return geode::Err(fmt::format("The backup contains an invalid profile {}", profileId));
+    }
   }
 
   // ! The current state can be brought back too
