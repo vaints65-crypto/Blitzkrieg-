@@ -85,8 +85,9 @@ void BlitzkriegProfile::updateButtons()
   m_buttonMenu->removeAllChildrenWithCleanup(true);
 
   // Remove the pin button but keep m_buttonMenu attached and alive.
-  for (auto *child : CCArrayExt<CCNode *>(m_toolsMenu->getChildren()))
+  for (int i = static_cast<int>(m_toolsMenu->getChildrenCount()) - 1; i >= 0; --i)
   {
+    auto *child = m_toolsMenu->getChildByIndex(i);
     if (child != m_buttonMenu)
       m_toolsMenu->removeChild(child, true);
   }
