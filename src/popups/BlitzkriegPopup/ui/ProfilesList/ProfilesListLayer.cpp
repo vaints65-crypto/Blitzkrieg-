@@ -301,8 +301,20 @@ void ProfilesListLayer::onImport(CCObject *obj)
           return;
         }
 
+        const auto invalid = std::count_if(
+            profiles.begin(),
+            profiles.end(),
+            [](Profile const &profile)
+            {
+              const auto &id = profile.id;
+              return id.empty() ||
+                     id.find("..") != std::string::npos ||
+                     id.find('/') != std::string::npos ||
+                     id.find('\\\\') != std::string::npos;
+            });
+
         const std::size_t added = GlobalStore::get()->addProfiles(profiles);
-        const std::size_t skipped = profiles.size() - added;
+        const std::size_t skipped = profiles.size() - added - invalid;
 
         auto plural = [](std::size_t count)
         {
@@ -311,11 +323,13 @@ void ProfilesListLayer::onImport(CCObject *obj)
 
         if (added == 0)
         {
-          Notification::create(
-              profiles.size() == 1
-                  ? std::string("This profile already exists")
-                  : fmt::format("All {} profiles already exist", profiles.size()),
-              NotificationIcon::Info)
+          const std::string message = invalid > 0
+                                          ? fmt::format("Rejected {} profiles with invalid IDs", invalid)
+                                          : profiles.size() == 1
+                                                ? std::string("This profile already exists")
+                                                : fmt::format("All {} profiles already exist", profiles.size());
+
+          Notification::create(message, invalid > 0 ? NotificationIcon::Warning : NotificationIcon::Info)
               ->show();
 
           return;
@@ -325,6 +339,9 @@ void ProfilesListLayer::onImport(CCObject *obj)
 
         if (skipped > 0)
           message += fmt::format(", {} skipped (already exist)", skipped);
+
+        if (invalid > 0)
+          message += fmt::format(", {} rejected (invalid ID)", invalid);
 
         Notification::create(message, NotificationIcon::Success)->show();
 
