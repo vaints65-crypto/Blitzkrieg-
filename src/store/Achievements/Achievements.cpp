@@ -114,8 +114,21 @@ namespace
   // Noon of a YYYY-MM-DD key, 0 when it does not parse
   std::time_t parseDateKey(std::string const &key)
   {
-    if (key.size() != 10 || key[4] != '-' || key[7] != '-')
+    if (key.size() != 10 ||
+        key[4] != '-' ||
+        key[7] != '-')
       return 0;
+
+    // Do not let atoi() accept malformed components such as "2x" or
+    // let mktime() silently normalize impossible dates such as February 31.
+    for (std::size_t i = 0; i < key.size(); ++i)
+    {
+      if (i == 4 || i == 7)
+        continue;
+
+      if (key[i] < '0' || key[i] > '9')
+        return 0;
+    }
 
     std::tm tm{};
     tm.tm_year = std::atoi(key.substr(0, 4).c_str()) - 1900;
@@ -124,7 +137,23 @@ namespace
     tm.tm_hour = 12;
     tm.tm_isdst = -1;
 
-    return std::mktime(&tm);
+    const int year = tm.tm_year;
+    const int month = tm.tm_mon;
+    const int day = tm.tm_mday;
+
+    if (year < 0 || month < 0 || month > 11 || day < 1 || day > 31)
+      return 0;
+
+    const auto timestamp = std::mktime(&tm);
+    if (timestamp == static_cast<std::time_t>(-1))
+      return 0;
+
+    // mktime() normalizes out-of-range dates. Reject those rather than
+    // counting malformed imported history keys as real streak days.
+    if (tm.tm_year != year || tm.tm_mon != month || tm.tm_mday != day)
+      return 0;
+
+    return timestamp;
   }
 
   // Most days in a row with at least one attempt
