@@ -84,9 +84,12 @@ void BlitzkriegProfile::updateButtons()
 
   m_buttonMenu->removeAllChildrenWithCleanup(true);
 
-  // Keep m_buttonMenu alive while clearing the other tool buttons.
-  m_toolsMenu->removeChild(m_buttonMenu, false);
-  m_toolsMenu->removeAllChildrenWithCleanup(true);
+  // Remove the pin button but keep m_buttonMenu attached and alive.
+  for (auto *child : CCArrayExt<CCNode *>(m_toolsMenu->getChildren()))
+  {
+    if (child != m_buttonMenu)
+      m_toolsMenu->removeChild(child, true);
+  }
 
   // ! Pin/Unpin Button
   auto pinnedSpr = CCSprite::createWithSpriteFrameName("pin.png"_spr);
@@ -118,7 +121,6 @@ void BlitzkriegProfile::updateButtons()
       "delete-profile-btn.png"_spr,
       menu_selector(BlitzkriegProfile::onDeleteProfile));
 
-  m_toolsMenu->addChild(m_buttonMenu);
   m_toolsMenu->updateLayout();
 }
 
