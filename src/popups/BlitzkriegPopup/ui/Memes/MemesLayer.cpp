@@ -1,5 +1,6 @@
 #include "MemesLayer.hpp"
 
+#include <algorithm>
 #include <array>
 #include <random>
 #include <string>
