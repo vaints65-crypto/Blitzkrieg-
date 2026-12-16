@@ -110,15 +110,20 @@ bool CreateProfilePopup::init(GJGameLevel *level)
     auto leftList = CCLayer::create();
     auto rightList = CCLayer::create();
     auto percentages = i == 0 ? m_2_1_percentages : m_2_2_percentages;
-    // 5 cell will be in center with "..." text
-    std::vector<float> leftPercentages(percentages.begin(), percentages.begin() + 5);
-    std::vector<float> rightPercentages(percentages.end() - 4, percentages.end());
+    // 5 cells on the left, 4 on the right, and "..." in the center.
+    // Only build these slices when the compact layout is actually needed.
+    const bool useCompactLayout = percentages.size() > 9;
     std::vector<float> combined;
-    combined.reserve(leftPercentages.size() + rightPercentages.size());
-    combined.insert(combined.end(), leftPercentages.begin(), leftPercentages.end());
-    combined.insert(combined.end(), rightPercentages.begin(), rightPercentages.end());
 
-    bool useCompactLayout = percentages.size() > 9;
+    if (useCompactLayout)
+    {
+      std::vector<float> leftPercentages(percentages.begin(), percentages.begin() + 5);
+      std::vector<float> rightPercentages(percentages.end() - 4, percentages.end());
+
+      combined.reserve(leftPercentages.size() + rightPercentages.size());
+      combined.insert(combined.end(), leftPercentages.begin(), leftPercentages.end());
+      combined.insert(combined.end(), rightPercentages.begin(), rightPercentages.end());
+    }
 
     const auto listCell = CCLayer::create();
     listCell->setContentSize({m_size.width - 20.f - 8.f, 20.f});
