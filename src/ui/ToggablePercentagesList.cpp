@@ -248,27 +248,39 @@ void ToggablePercentagesList::onToggleStartpos(CCObject *sender)
 
 void ToggablePercentagesList::onEditStartpos(CCObject *sender)
 {
-	auto checkbox = static_cast<CCMenuItemToggler *>(sender);
-	float percentage = m_startposes[checkbox->getTag()];
+	auto button = typeinfo_cast<CCMenuItemSpriteExtra *>(sender);
+	if (!button)
+		return;
+
+	const int index = button->getTag();
+	if (index < 0 || index >= static_cast<int>(m_startposes.size()))
+		return;
+
+	const float percentage = m_startposes[index];
+	const bool wasEnabled = std::find(
+			m_enabledStartposes.begin(),
+			m_enabledStartposes.end(),
+			percentage) != m_enabledStartposes.end();
 
 	EditStartPosPopup::create(
 			percentage,
-			[this](float oldPercent, float newPercent)
+			[this, index, wasEnabled](float oldPercent, float newPercent)
 			{
-				m_enabledStartposes.erase(std::remove(m_enabledStartposes.begin(), m_enabledStartposes.end(), oldPercent), m_enabledStartposes.end());
+				if (index >= static_cast<int>(m_startposes.size()) ||
+					m_startposes[index] != oldPercent)
+					return;
 
-				for (auto &p : m_startposes)
-				{
-					if (p == oldPercent)
-					{
-						p = newPercent;
-						m_enabledStartposes.push_back(newPercent);
-						std::sort(m_enabledStartposes.begin(), m_enabledStartposes.end());
-						break;
-					}
-				}
+				m_startposes[index] = newPercent;
+				std::sort(m_startposes.begin(), m_startposes.end());
 
-				m_startposes.erase(std::remove(m_startposes.begin(), m_startposes.end(), oldPercent), m_startposes.end());
+				m_enabledStartposes.erase(
+						std::remove(m_enabledStartposes.begin(), m_enabledStartposes.end(), oldPercent),
+						m_enabledStartposes.end());
+
+				if (wasEnabled)
+					m_enabledStartposes.push_back(newPercent);
+
+				std::sort(m_enabledStartposes.begin(), m_enabledStartposes.end());
 				this->reload();
 			})
 			->show();
