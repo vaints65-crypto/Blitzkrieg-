@@ -328,6 +328,12 @@ geode::Result<> BackupStore::restore(std::string const &id)
     return geode::Err("The backup is incomplete: profile index has an invalid format");
   }
 
+  if (profileIds.unwrap().empty())
+  {
+    (void)asp::fs::removeDirAll(stagingDir, false);
+    return geode::Err("The backup contains no profiles");
+  }
+
   for (auto const &profileId : profileIds.unwrap())
   {
     if (!isValidId(profileId))
