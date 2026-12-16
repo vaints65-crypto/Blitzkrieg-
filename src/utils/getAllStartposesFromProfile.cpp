@@ -5,7 +5,11 @@ namespace blitz
 std::vector<float> getAllStartposesFromProfile(const Profile &profile)
 {
   std::vector<float> startposes;
-  Stage firstStage = profile.data.stages[0];
+
+  if (profile.data.stages.empty())
+    return startposes;
+
+  const Stage &firstStage = profile.data.stages[0];
 
   if (firstStage.ranges.empty())
     return startposes;
