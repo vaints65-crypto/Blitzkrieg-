@@ -12,7 +12,7 @@ namespace blitz
 namespace
 {
     // All JPGs uploaded for the meme collection are packaged as runtime files.
-    constexpr std::array<char const *, 15> MEMES = {
+    constexpr std::array<char const *, 18> MEMES = {
         "4733fb27adad42b5904e0fdd36f7b30c.jpg",
         "4be4fcbf0a634d1649dbbd03ce455854.jpg",
         "5d46a788483a9c67d79dcbcd82022a98.jpg",
@@ -27,7 +27,10 @@ namespace
         "IMG-20260814-WA0000.jpg",
         "IMG-20260924-WA0000.jpg",
         "IMG-20260924-WA0001.jpg",
-        "dba099e2915e90f8b7bd65d4197a7919 (1).jpg"
+        "dba099e2915e90f8b7bd65d4197a7919 (1).jpg",
+        "005524b2a2165c126bb0cdea222c251a.jpg",
+        "4a0d372c1f149eedf965aa358e3f1fb0.jpg",
+        "9ce9e6c4056e6881658d685a5a127432.jpg"
     };
 }
 
