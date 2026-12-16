@@ -1,5 +1,7 @@
 #include "index.hpp"
 
+#include <cmath>
+
 namespace blitz
 {
 EditStartPosPopup *EditStartPosPopup::create(float startpos, std::function<void(float, float)> callback)
@@ -74,9 +76,21 @@ void EditStartPosPopup::onCancel(CCObject *)
 
 void EditStartPosPopup::onSave(CCObject *)
 {
-  auto result = geode::utils::numFromString<float>(m_startposInput->getString()).unwrap();
+  auto parsed = geode::utils::numFromString<float>(m_startposInput->getString());
 
-  if (m_callback && result > 0.f && result < 100.f)
+  if (parsed.isErr())
+  {
+    FLAlertLayer::create(
+        "Save Error",
+        "Enter a valid percentage between 0 and 100.",
+        "OK")
+        ->show();
+    return;
+  }
+
+  const float result = parsed.unwrap();
+
+  if (m_callback && std::isfinite(result) && result > 0.f && result < 100.f)
   {
     geode::createQuickPopup(
         "Expert Feature Warning",
