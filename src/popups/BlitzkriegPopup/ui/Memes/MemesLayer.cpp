@@ -12,7 +12,7 @@ namespace blitz
 namespace
 {
     // All JPGs uploaded for the meme collection are packaged as runtime files.
-    constexpr std::array<char const *, 18> MEMES = {
+    constexpr std::array<char const *, 40> MEMES = {
         "4733fb27adad42b5904e0fdd36f7b30c.jpg",
         "4be4fcbf0a634d1649dbbd03ce455854.jpg",
         "5d46a788483a9c67d79dcbcd82022a98.jpg",
@@ -30,7 +30,29 @@ namespace
         "dba099e2915e90f8b7bd65d4197a7919 (1).jpg",
         "005524b2a2165c126bb0cdea222c251a.jpg",
         "4a0d372c1f149eedf965aa358e3f1fb0.jpg",
-        "9ce9e6c4056e6881658d685a5a127432.jpg"
+        "9ce9e6c4056e6881658d685a5a127432.jpg",
+        "094fed7b305d60110c4cd8613b78875c.jpg",
+        "099f49ef20835c605a2b35f1c6f76689.jpg",
+        "0e2ea43561ea52638ff05dce4f52f901.jpg",
+        "10d8786127b64099ff8fe278e1d99a5d.jpg",
+        "1be6aec5a809247bdf96796cdf981c25.jpg",
+        "2d341b56559644f697fe6e7e8efd6857.jpg",
+        "3410a65fde1d79ef61a56f0357d9d33d.jpg",
+        "3b7b3396390102eb71971d1eabdd7348.jpg",
+        "5abee1d72a97dd356e65550da629d7dc.jpg",
+        "660c6b15f13764fb9374f4569ad25602.jpg",
+        "83bce457e75898f4818d0e15bff118f7.jpg",
+        "8c6e4ae14414b14de728fa7d804df5e8.jpg",
+        "9f86955c358834694115bae75e01d3c5.jpg",
+        "aed4e1ec51b76782f6f42b2b73e13641.jpg",
+        "b1eb43cf526f169e3e311fcfbf613ace.jpg",
+        "c0bf14f3a3a68f914540e215f5be016d.jpg",
+        "c39854bb490c8551154502c8a22e560c.jpg",
+        "c9df38001b8ddd753eb3db3068465276.jpg",
+        "d5acc051f158250d0610436ee4ea4d77.jpg",
+        "e32254ed60936e7af82a9ee58b5ea1c0.jpg",
+        "e5da0e392f687b9e38891a4a552650a9.jpg",
+        "ea929dcf712ba3595f993b30eaad13fa.jpg"
     };
 }
 
