@@ -286,10 +286,9 @@ geode::Result<> BackupStore::restore(std::string const &id)
   backgroundWriter::flush();
 
   const auto source = getDir() / id / PROFILES_FOLDER;
-  auto sourceMetadata = asp::fs::metadata(source);
 
-  if (sourceMetadata.isErr() || !sourceMetadata.unwrap().isDir)
-    return geode::Err("The backup has no valid profiles folder");
+  if (!asp::fs::exists(source))
+    return geode::Err("The backup has no profiles folder");
 
   // Build and validate the replacement before touching the current profiles.
   const auto profilesDir = getProfilesDir();
