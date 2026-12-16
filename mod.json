@@ -48,7 +48,8 @@
     "files": [
       "resources/audio/progress_complete.mp3",
       "resources/audio/stage_complete.mp3",
-      "resources/memes/*.jpg"
+      "resources/memes/*.jpg",
+      "resources/demon-progression/son.jpg"
     ]
   },
   "settings": {

@@ -344,17 +344,32 @@ void BlitzkriegPopup::drawDemonProgression()
 
   auto title = CCLabelBMFont::create("DEMON PROGRESSION", "bigFont.fnt");
   title->setScale(0.75f);
-  title->setPosition({m_size.width / 2.f, m_size.height / 2.f + 28.f});
+  title->setPosition({m_size.width / 2.f, m_size.height / 2.f + 59.f});
   node->addChild(title);
 
-  auto message = CCLabelBMFont::create(
-      "A separate Demon Progression mod will be required.\n\n"
-      "Integration is planned; no progress data is connected yet.",
-      "bigFont.fnt");
-  message->setAlignment(kCCTextAlignmentCenter);
-  message->setScale(0.45f);
-  message->setPosition({m_size.width / 2.f, m_size.height / 2.f - 12.f});
-  node->addChild(message);
+  const auto imagePath = Mod::get()->getResourcesDir() / "demon-progression" / "son.jpg";
+  auto image = CCSprite::create(imagePath.string().c_str());
+
+  if (image)
+  {
+    const auto imageSize = image->getContentSize();
+    if (imageSize.width > 0.f && imageSize.height > 0.f)
+    {
+      const float maxWidth = m_size.width - 72.f;
+      const float maxHeight = m_size.height - 112.f;
+      image->setScale(std::min(maxWidth / imageSize.width, maxHeight / imageSize.height));
+      image->setPosition({m_size.width / 2.f, m_size.height / 2.f - 32.f});
+      node->addChild(image);
+    }
+  }
+  else
+  {
+    auto error = CCLabelBMFont::create("Could not load Demon Progression image", "bigFont.fnt");
+    error->setScale(0.4f);
+    error->setPosition({m_size.width / 2.f, m_size.height / 2.f - 32.f});
+    node->addChild(error);
+    log::error("Failed to load Demon Progression image: {}", imagePath.string());
+  }
 
   m_mainLayer->addChild(node);
   contentContainers.push_back(node);
