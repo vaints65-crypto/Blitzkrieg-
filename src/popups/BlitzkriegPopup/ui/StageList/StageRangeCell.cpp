@@ -821,6 +821,7 @@ void StageRangeCell::setDisabled(bool disabled)
 
     if (m_checkbox)
     {
+        m_checkbox->setEnabled(!m_disabled);
         m_checkbox->setColor(
             m_disabled
                 ? ccColor3B{100, 100, 100}
