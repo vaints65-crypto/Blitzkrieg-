@@ -12,7 +12,7 @@ namespace
     return !id.empty() &&
            id.find("..") == std::string::npos &&
            id.find('/') == std::string::npos &&
-           id.find('\\\\') == std::string::npos;
+           id.find('\\') == std::string::npos;
   }
 }
 
