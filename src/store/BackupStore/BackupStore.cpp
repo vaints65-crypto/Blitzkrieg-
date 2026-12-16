@@ -372,7 +372,7 @@ geode::Result<> BackupStore::restore(std::string const &id)
 
   if (hadProfiles)
   {
-    std::filesystem::rename(profilesDir, previousDir, ec);
+    std::filesystem::rename(std::filesystem::path(profilesDir.string()), std::filesystem::path(previousDir.string()), ec);
     if (ec)
     {
       (void)asp::fs::removeDirAll(stagingDir, false);
@@ -381,14 +381,14 @@ geode::Result<> BackupStore::restore(std::string const &id)
   }
 
   ec.clear();
-  std::filesystem::rename(stagingDir, profilesDir, ec);
+  std::filesystem::rename(std::filesystem::path(stagingDir.string()), std::filesystem::path(profilesDir.string()), ec);
 
   if (ec)
   {
     if (hadProfiles)
     {
       std::error_code rollbackError;
-      std::filesystem::rename(previousDir, profilesDir, rollbackError);
+      std::filesystem::rename(std::filesystem::path(previousDir.string()), std::filesystem::path(profilesDir.string()), rollbackError);
       if (rollbackError)
         return geode::Err(fmt::format(
             "Failed to install restored profiles ({}); rollback also failed ({})",
