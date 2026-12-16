@@ -107,7 +107,7 @@ bool BlitzStartPosLayer::init()
   btnsMenu->addChild(m_backButton);
 
   m_leftButton = CCMenuItemExt::createSpriteExtraWithFrameName("GJ_arrow_03_001.png", 1.0f, [this](auto)
-                                                               { page(m_page - 1); });
+                                                               { if (m_page > 1) page(m_page - 1); });
   m_leftButton->setPosition({24.0f, winSize.height / 2.0f});
   m_leftButton->setID("prev-page-button");
   btnsMenu->addChild(m_leftButton);
@@ -115,7 +115,7 @@ bool BlitzStartPosLayer::init()
   auto rightBtnSpr = CCSprite::createWithSpriteFrameName("GJ_arrow_03_001.png");
   rightBtnSpr->setFlipX(true);
   m_rightButton = CCMenuItemExt::createSpriteExtra(rightBtnSpr, [this](auto)
-                                                   { page(m_page + 1); });
+                                                   { if (m_page < m_totalPages) page(m_page + 1); });
   m_rightButton->setPosition({winSize.width - 24.0f, winSize.height / 2.0f});
   m_rightButton->setID("next-page-button");
   btnsMenu->addChild(m_rightButton);
@@ -238,7 +238,10 @@ void BlitzStartPosLayer::reload()
 
 void BlitzStartPosLayer::page(size_t page)
 {
-  m_page = std::clamp(page, (size_t)1, m_totalPages);
+  if (m_totalPages == 0)
+    return;
+
+  m_page = std::clamp(page, size_t{1}, m_totalPages);
   loadStartPosLevelList();
 }
 
@@ -255,9 +258,9 @@ void BlitzStartPosLayer::toggleLoading(bool isToggled)
   m_pageLabel->setString(fmt::to_string(m_page).c_str());
   m_loadingCircle->setVisible(isToggled);
   m_levelsCountLabel->setVisible(!isToggled);
-  m_leftButton->setVisible(!isToggled);
-  m_rightButton->setVisible(!isToggled);
-  m_pageButton->setVisible(!isToggled);
+  m_leftButton->setVisible(!isToggled && m_page > 1);
+  m_rightButton->setVisible(!isToggled && m_page < m_totalPages);
+  m_pageButton->setVisible(!isToggled && m_totalPages > 1);
 
   m_isLoading = isToggled;
 }
@@ -440,8 +443,19 @@ void BlitzStartPosLayer::loadStartPosLevelList(bool isRefresh)
                          auto data = res.unwrap();
 
                          m_searchResults = data.data;
-                         m_totalLevels = data.total;
-                         m_totalPages = data.totalPages;
+                         // The API uses signed integers; reject negative pagination metadata
+                         // before converting it to size_t.
+                         m_totalLevels = data.total > 0
+                                             ? static_cast<size_t>(data.total)
+                                             : 0;
+                         m_totalPages = data.totalPages > 0
+                                            ? static_cast<size_t>(data.totalPages)
+                                            : 0;
+
+                         if (m_totalPages == 0)
+                           m_page = 1;
+                         else
+                           m_page = std::clamp(m_page, size_t{1}, m_totalPages);
 
                          if (data.data.size() > 0)
                          {
@@ -483,11 +497,13 @@ void BlitzStartPosLayer::keyDown(enumKeyCodes key, double d)
   case KEY_Left:
   case CONTROLLER_Left:
     if (m_leftButton->isVisible())
+      if (m_page > 1)
       page(m_page - 1);
     break;
   case KEY_Right:
   case CONTROLLER_Right:
     if (m_rightButton->isVisible())
+      if (m_page < m_totalPages)
       page(m_page + 1);
     break;
   case KEY_Enter:
