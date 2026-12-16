@@ -47,7 +47,8 @@
     },
     "files": [
       "resources/audio/progress_complete.mp3",
-      "resources/audio/stage_complete.mp3"
+      "resources/audio/stage_complete.mp3",
+      "resources/memes/*.jpg"
     ]
   },
   "settings": {
@@ -314,7 +315,12 @@
       "description": "Changes the popup panel and navigation tab colors. The new theme is applied the next time the popup is opened.",
       "type": "string",
       "default": "Default",
-      "one-of": ["Default", "Dark", "Midnight", "Crimson"]
+      "one-of": [
+        "Default",
+        "Dark",
+        "Midnight",
+        "Crimson"
+      ]
     },
     "custom-background-enabled": {
       "name": "Enable custom background",

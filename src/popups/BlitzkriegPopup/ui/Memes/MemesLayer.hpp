@@ -14,6 +14,7 @@ private:
     CCSize m_size;
     CCLabelBMFont *m_title = nullptr;
     CCLabelBMFont *m_caption = nullptr;
+    CCSprite *m_image = nullptr;
     std::size_t m_currentMeme = static_cast<std::size_t>(-1);
 
     void showRandomMeme();

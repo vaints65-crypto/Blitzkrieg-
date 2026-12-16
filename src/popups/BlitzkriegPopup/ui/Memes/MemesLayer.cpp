@@ -2,6 +2,7 @@
 
 #include <array>
 #include <random>
+#include <string>
 
 #include "../../../../ui/RectNode.hpp"
 
@@ -9,15 +10,23 @@ namespace blitz
 {
 namespace
 {
-    // The meme collection is intentionally developer-curated in source.
-    // Add new entries here when the mod is updated.
-    constexpr std::array<char const *, 6> MEMES = {
-        "Me: one quick practice run\nAlso me: 400 attempts later",
-        "99% progress\nThe level: not today",
-        "I will stop after this attempt\nAttempt #87",
-        "FPS: 60\nMy phone: please, no more",
-        "Easy demon, they said\nIt will be fun, they said",
-        "New update installed\nNow we test everything again",
+    // All JPGs uploaded for the meme collection are packaged as runtime files.
+    constexpr std::array<char const *, 15> MEMES = {
+        "4733fb27adad42b5904e0fdd36f7b30c.jpg",
+        "4be4fcbf0a634d1649dbbd03ce455854.jpg",
+        "5d46a788483a9c67d79dcbcd82022a98.jpg",
+        "6528b17e21e20a159d826864a6c7a9e7.jpg",
+        "IMG-20260807-WA0003.jpg",
+        "IMG-20260808-WA0000.jpg",
+        "IMG-20260808-WA0001.jpg",
+        "IMG-20260808-WA0002.jpg",
+        "IMG-20260808-WA0007.jpg",
+        "IMG-20260808-WA0010.jpg",
+        "IMG-20260810-WA0001.jpg",
+        "IMG-20260814-WA0000.jpg",
+        "IMG-20260924-WA0000.jpg",
+        "IMG-20260924-WA0001.jpg",
+        "dba099e2915e90f8b7bd65d4197a7919 (1).jpg"
     };
 }
 
@@ -53,14 +62,13 @@ bool MemesLayer::init(CCSize const &size)
     panel->setPosition(size / 2.f);
     this->addChild(panel);
 
-    m_title = CCLabelBMFont::create("MEME OF THE MOMENT", "bigFont.fnt");
+    m_title = CCLabelBMFont::create("RANDOM MEME", "bigFont.fnt");
     m_title->setScale(0.55f);
     m_title->setPosition({size.width / 2.f, size.height - 54.f});
     this->addChild(m_title);
 
     m_caption = CCLabelBMFont::create("", "bigFont.fnt");
-    m_caption->setScale(0.62f);
-    m_caption->setWidth(panelSize.width - 42.f);
+    m_caption->setScale(0.5f);
     m_caption->setAlignment(kCCTextAlignmentCenter);
     m_caption->setPosition({size.width / 2.f, size.height / 2.f + 8.f});
     this->addChild(m_caption);
@@ -79,9 +87,6 @@ bool MemesLayer::init(CCSize const &size)
 
 void MemesLayer::showRandomMeme()
 {
-    if (!m_caption)
-        return;
-
     static std::mt19937 rng(std::random_device{}());
     std::uniform_int_distribution<std::size_t> pick(0, MEMES.size() - 1);
 
@@ -93,7 +98,35 @@ void MemesLayer::showRandomMeme()
     }
 
     m_currentMeme = next;
-    m_caption->setString(MEMES[m_currentMeme]);
+
+    if (m_image)
+    {
+        m_image->removeFromParentAndCleanup(true);
+        m_image = nullptr;
+    }
+
+    auto imagePath = Mod::get()->getResourcesDir() / "memes" / MEMES[m_currentMeme];
+    m_image = CCSprite::create(imagePath.string().c_str());
+
+    if (!m_image)
+    {
+        m_caption->setString("Could not load meme image");
+        log::error("Failed to load meme image: {}", imagePath.string());
+        return;
+    }
+
+    m_caption->setString("");
+    auto imageSize = m_image->getContentSize();
+    if (imageSize.width <= 0.f || imageSize.height <= 0.f)
+        return;
+
+    const float maxWidth = m_size.width - 72.f;
+    const float maxHeight = m_size.height - 126.f;
+    const float scale = std::min(maxWidth / imageSize.width, maxHeight / imageSize.height);
+
+    m_image->setScale(scale);
+    m_image->setPosition({m_size.width / 2.f, m_size.height / 2.f + 8.f});
+    this->addChild(m_image, 1);
 }
 
 void MemesLayer::onRandomMeme(CCObject *)
