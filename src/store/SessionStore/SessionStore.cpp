@@ -1,6 +1,7 @@
 #include "SessionStore.hpp"
 
 #include <fmt/chrono.h>
+#include <limits>
 
 #include "../../events/SessionChangedEvent.hpp"
 #include "../../utils/backgroundWriter.hpp"
@@ -83,8 +84,12 @@ void SessionStore::load()
     }
   }
 
-  if (!m_attempts.empty())
-    m_nextId = std::max(m_nextId, m_attempts.back().id + 1);
+  // Imported or older session logs are not guaranteed to be ordered by ID.
+  for (auto const &attempt : m_attempts)
+  {
+    if (attempt.id >= m_nextId && attempt.id != std::numeric_limits<std::uint64_t>::max())
+      m_nextId = attempt.id + 1;
+  }
 }
 
 void SessionStore::push(SessionAttempt attempt)
