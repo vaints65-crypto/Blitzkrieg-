@@ -726,6 +726,7 @@ void StageRangeCell::applyChecked(bool checked)
                 range.firstRunFrom = 0;
                 range.firstRunTo = 0;
                 range.completedAt = 0;
+                range.automaticallyClosed = false;
 
                 stage.checked = false;
             }
