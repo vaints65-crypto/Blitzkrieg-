@@ -298,7 +298,11 @@ geode::Result<> BackupStore::restore(std::string const &id)
 
   // Build and validate the replacement before touching the current profiles.
   const auto profilesDir = getProfilesDir();
-  const auto parentDir = profilesDir.parent_path();
+  const auto parent = profilesDir.parent();
+  if (!parent)
+    return geode::Err("Failed to locate the profiles directory parent");
+
+  const auto parentDir = *parent;
   const auto stagingDir = parentDir / "profiles.restore-tmp";
   const auto previousDir = parentDir / "profiles.restore-old";
 
