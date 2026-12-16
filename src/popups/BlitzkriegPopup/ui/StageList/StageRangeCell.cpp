@@ -762,7 +762,7 @@ void StageRangeCell::applyChecked(bool checked)
 
     // Called outside the toggler callback, so the state is set directly
     if (m_checkbox)
-        m_checkbox->toggle(!m_checked);
+        m_checkbox->toggle(m_checked);
 
     updateTextColors();
     updateStatusBadge();
