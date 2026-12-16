@@ -761,9 +761,9 @@ void StageRangeCell::applyChecked(bool checked)
     m_range = matchedRange;
     m_checked = matchedRange->checked;
 
-    // Called outside the toggler callback, so the state is set directly
+    // The sprites are passed in the opposite order (on, off), so the visual state is inverted.
     if (m_checkbox)
-        m_checkbox->toggle(m_checked);
+        m_checkbox->toggle(!m_checked);
 
     updateTextColors();
     updateStatusBadge();
