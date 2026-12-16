@@ -1,6 +1,7 @@
 #include "BackupStore.hpp"
 
 #include <algorithm>
+#include <filesystem>
 #include <fmt/chrono.h>
 #include <asp/fs/fs.hpp>
 
@@ -282,29 +283,78 @@ geode::Result<> BackupStore::restore(std::string const &id)
   if (!isValidId(id))
     return geode::Err("Invalid backup");
 
-  const auto source = getDir() / id / PROFILES_FOLDER;
+  backgroundWriter::flush();
 
-  if (!asp::fs::exists(source))
-    return geode::Err("The backup has no profiles folder");
+  const auto source = getDir() / id / PROFILES_FOLDER;
+  auto sourceMetadata = asp::fs::metadata(source);
+
+  if (sourceMetadata.isErr() || !sourceMetadata.unwrap().isDir)
+    return geode::Err("The backup has no valid profiles folder");
+
+  // Build and validate the replacement before touching the current profiles.
+  const auto profilesDir = getProfilesDir();
+  const auto parentDir = profilesDir.parent_path();
+  const auto stagingDir = parentDir / "profiles.restore-tmp";
+  const auto previousDir = parentDir / "profiles.restore-old";
+
+  if (asp::fs::exists(stagingDir))
+    (void)asp::fs::removeDirAll(stagingDir, false);
+  if (asp::fs::exists(previousDir))
+    return geode::Err("A previous restore backup already exists; refusing to overwrite it");
+
+  if (auto result = copyFiles(source, stagingDir); result.isErr())
+  {
+    (void)asp::fs::removeDirAll(stagingDir, false);
+    return result;
+  }
+
+  // A usable profile backup must contain its index.
+  if (file::readJson(stagingDir / "index.json").isErr())
+  {
+    (void)asp::fs::removeDirAll(stagingDir, false);
+    return geode::Err("The backup is incomplete: profile index is missing or invalid");
+  }
 
   // ! The current state can be brought back too
   if (auto result = create(BackupReason::BeforeRestore, id); result.isErr())
     log::info("No backup before restore: {}", result.unwrapErr());
 
-  // ! Replace the files, the folder itself stays
-  const auto profilesDir = getProfilesDir();
+  // Rename the old directory out of the way, then install the prepared copy.
+  // If installation fails, put the old directory back.
+  std::error_code ec;
+  const bool hadProfiles = asp::fs::exists(profilesDir);
 
-  if (auto entries = asp::fs::iterDir(profilesDir); entries.isOk())
+  if (hadProfiles)
   {
-    for (auto const &entry : entries.unwrap())
+    std::filesystem::rename(profilesDir, previousDir, ec);
+    if (ec)
     {
-      if (entry.isOk() && entry.unwrap().isFile())
-        (void)asp::fs::removeFile(entry.unwrap().path);
+      (void)asp::fs::removeDirAll(stagingDir, false);
+      return geode::Err(fmt::format("Failed to preserve current profiles: {}", ec.message()));
     }
   }
 
-  if (auto result = copyFiles(source, profilesDir); result.isErr())
-    return result;
+  ec.clear();
+  std::filesystem::rename(stagingDir, profilesDir, ec);
+
+  if (ec)
+  {
+    if (hadProfiles)
+    {
+      std::error_code rollbackError;
+      std::filesystem::rename(previousDir, profilesDir, rollbackError);
+      if (rollbackError)
+        return geode::Err(fmt::format(
+            "Failed to install restored profiles ({}); rollback also failed ({})",
+            ec.message(), rollbackError.message()));
+    }
+
+    (void)asp::fs::removeDirAll(stagingDir, false);
+    return geode::Err(fmt::format("Failed to install restored profiles: {}", ec.message()));
+  }
+
+  if (hadProfiles)
+    (void)asp::fs::removeDirAll(previousDir, false);
 
   GlobalStore::get()->reloadProfiles();
   ProfilesChangedEvent().send();
