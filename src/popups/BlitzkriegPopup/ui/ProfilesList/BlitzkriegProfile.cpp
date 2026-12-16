@@ -83,6 +83,9 @@ void BlitzkriegProfile::updateButtons()
     return;
 
   m_buttonMenu->removeAllChildrenWithCleanup(true);
+
+  // Keep m_buttonMenu alive while clearing the other tool buttons.
+  m_toolsMenu->removeChild(m_buttonMenu, false);
   m_toolsMenu->removeAllChildrenWithCleanup(true);
 
   // ! Pin/Unpin Button
