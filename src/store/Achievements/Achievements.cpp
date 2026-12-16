@@ -171,6 +171,10 @@ namespace
 
       const auto noon = parseDateKey(key);
 
+      // Malformed imported history keys must not break an otherwise valid streak.
+      if (noon <= 0)
+        continue;
+
       // Noon to noon is a day, give or take an hour of daylight saving
       const bool next = previous > 0 && std::llabs(noon - previous - DAY) <= 2 * 60 * 60;
 
