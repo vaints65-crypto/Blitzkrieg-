@@ -82,10 +82,14 @@ bool EditProfilePopup::init(Profile *profile, GJGameLevel *level)
   useCheckboxMenu->updateLayout();
 
   // ! --- Percentages List --- !
+  const auto disabledStartposes = profile->data.stages.empty()
+                                      ? std::vector<float>{}
+                                      : getDisabledStartposesFromStage(profile->data.stages.front());
+
   m_percentagesList = ToggablePercentagesList::create(
       {m_mainLayer->getContentWidth() - 24.0f, 80.0f},
       getAllStartposesFromProfile(*profile),
-      getDisabledStartposesFromStage(profile->data.stages[0]));
+      disabledStartposes);
   m_percentagesList->setAnchorPoint({.5f, 1});
   m_percentagesList->setPosition(m_mainLayer->getContentWidth() / 2, useCheckboxMenu->getPositionY() - 16.f - 10.f);
   m_mainLayer->addChild(m_percentagesList);
