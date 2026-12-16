@@ -434,9 +434,20 @@ void BlitzStartPosLayer::loadStartPosLevelList(bool isRefresh)
                    {
                      if (value.ok() && value.code() == 200)
                      {
-                       auto data = value.json();
-                       auto json = data.ok().value();
-                       auto res = json.as<PaginationResponse<std::vector<StartPosLevel>>>();
+                       auto jsonResult = value.json();
+                       if (jsonResult.isErr())
+                       {
+                         toggleLoading(false);
+                         log::warn("Failed to parse StartPos response JSON: {}", jsonResult.unwrapErr());
+                         FLAlertLayer::create(
+                             "Load Error",
+                             "The StartPos server returned invalid JSON.",
+                             "OK")
+                             ->show();
+                         return;
+                       }
+
+                       auto res = jsonResult.unwrap().as<PaginationResponse<std::vector<StartPosLevel>>>();
 
                        if (!res.isErr())
                        {
@@ -469,6 +480,12 @@ void BlitzStartPosLayer::loadStartPosLevelList(bool isRefresh)
                        else
                        {
                          toggleLoading(false);
+                         log::warn("Failed to decode StartPos response: {}", res.unwrapErr());
+                         FLAlertLayer::create(
+                             "Load Error",
+                             "The StartPos server returned data in an unexpected format.",
+                             "OK")
+                             ->show();
                        }
                      }
                      else
