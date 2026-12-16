@@ -7,6 +7,17 @@ namespace blitz
 {
 using namespace geode::prelude;
 
+namespace
+{
+  bool isValidProfileId(std::string const &id)
+  {
+    return !id.empty() &&
+           id.find("..") == std::string::npos &&
+           id.find('/') == std::string::npos &&
+           id.find('\\\\') == std::string::npos;
+  }
+}
+
 std::vector<Profile> const &GlobalStore::getProfiles() const
 {
   return m_profiles;
@@ -14,6 +25,12 @@ std::vector<Profile> const &GlobalStore::getProfiles() const
 
 void GlobalStore::addProfile(Profile const &profile)
 {
+  if (!isValidProfileId(profile.id))
+  {
+    debugLog::warn("Refusing to add profile with invalid ID");
+    return;
+  }
+
   if (getProfileById(profile.id))
   {
     debugLog::warn("Profile {} already exists", profile.id);
@@ -40,6 +57,12 @@ std::size_t GlobalStore::addProfiles(
 
   for (auto const &profile : newProfiles)
   {
+    if (!isValidProfileId(profile.id))
+    {
+      debugLog::warn("Skipping imported profile with invalid ID");
+      continue;
+    }
+
     auto it = std::find_if(
         m_profiles.begin(),
         m_profiles.end(),
@@ -71,6 +94,12 @@ std::size_t GlobalStore::addProfiles(
 
 void GlobalStore::updateProfile(Profile const &profile)
 {
+  if (!isValidProfileId(profile.id))
+  {
+    debugLog::warn("Refusing to update profile with invalid ID");
+    return;
+  }
+
   auto it = std::find_if(
       m_profiles.begin(),
       m_profiles.end(),
@@ -96,6 +125,12 @@ void GlobalStore::updateProfile(Profile const &profile)
 
 void GlobalStore::removeProfileById(std::string const &id)
 {
+  if (!isValidProfileId(id))
+  {
+    debugLog::warn("Refusing to remove profile with invalid ID");
+    return;
+  }
+
   if (auto *profile = getProfileById(id))
     (void)BackupStore::get()->create(BackupReason::BeforeDelete, profile->profileName);
 
