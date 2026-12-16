@@ -310,7 +310,7 @@ void ProfilesListLayer::onImport(CCObject *obj)
               return id.empty() ||
                      id.find("..") != std::string::npos ||
                      id.find('/') != std::string::npos ||
-                     id.find('\\\\') != std::string::npos;
+                     id.find('\\') != std::string::npos;
             });
 
         const std::size_t added = GlobalStore::get()->addProfiles(profiles);
