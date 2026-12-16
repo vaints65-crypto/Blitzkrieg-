@@ -347,7 +347,7 @@ void BlitzkriegPopup::drawDemonProgression()
   title->setPosition({m_size.width / 2.f, m_size.height / 2.f + 59.f});
   node->addChild(title);
 
-  const auto imagePath = Mod::get()->getResourcesDir() / "demon-progression" / "son.jpg";
+  const auto imagePath = Mod::get()->getResourcesDir() / "son.jpg";
   auto image = CCSprite::create(imagePath.string().c_str());
 
   if (image)
