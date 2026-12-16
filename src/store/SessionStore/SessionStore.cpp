@@ -177,7 +177,17 @@ geode::Result<asp::fs::Path> SessionStore::exportToFile() const
     return geode::Err(fmt::format("Failed to create {}: {}", dir.string(), result.unwrapErr().message()));
 
   const auto now = std::time(nullptr);
-  const auto name = "session-" + formatTime(now, "%Y%m%d-%H%M%S");
+  const auto baseName = "session-" + formatTime(now, "%Y%m%d-%H%M%S");
+  auto name = baseName;
+
+  // Multiple exports can happen within one second; never overwrite an earlier export.
+  for (int i = 2;
+       asp::fs::exists(dir / (name + ".txt")) ||
+       asp::fs::exists(dir / (name + ".json"));
+       ++i)
+  {
+    name = fmt::format("{}-{}", baseName, i);
+  }
 
   // ! --- Readable text --- !
   std::string text;
