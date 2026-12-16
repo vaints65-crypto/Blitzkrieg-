@@ -5,6 +5,17 @@ namespace blitz
 {
 using namespace geode::prelude;
 
+namespace
+{
+  bool isValidProfileId(std::string const &id)
+  {
+    return !id.empty() &&
+           id.find("..") == std::string::npos &&
+           id.find('/') == std::string::npos &&
+           id.find('\\\\') == std::string::npos;
+  }
+}
+
 asp::fs::Path GlobalStore::getProfilesDir() const
 {
   return Mod::get()->getSaveDir() / "profiles";
@@ -18,9 +29,9 @@ asp::fs::Path GlobalStore::getProfilePath(
 
 void GlobalStore::saveProfile(Profile const &profile) const
 {
-  if (profile.id.empty())
+  if (!isValidProfileId(profile.id))
   {
-    log::error("Cannot save profile with empty ID");
+    log::error("Cannot save profile with invalid ID");
     return;
   }
 
@@ -113,6 +124,12 @@ GlobalStore::loadProfiles() const
 
   for (auto const &id : ids)
   {
+    if (!isValidProfileId(id))
+    {
+      log::error("Skipping profile with invalid ID in index");
+      continue;
+    }
+
     auto profileJsonResult =
         geode::utils::file::readJson(
             getProfilePath(id));
@@ -145,10 +162,10 @@ GlobalStore::loadProfiles() const
     auto profile =
         parsedProfile.unwrap();
 
-    if (profile.id.empty())
+    if (!isValidProfileId(profile.id))
     {
       log::error(
-          "Profile file {} has an empty ID",
+          "Profile file {} has an invalid ID",
           id);
 
       continue;
